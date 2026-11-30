@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>creamy-crt · kit</title>
+<!-- The test card: every part of the style on one page, built only from tokens.css + crt.css.
+     Open it beside your own first screen and compare materials before building content.
+     Fonts load from Google Fonts when online; offline it falls back to Georgia / system / Menlo. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="crt.css">
+<style>
+  /* layout for this page only — the look itself is all in tokens.css and crt.css */
+  .page { max-width: 1320px; margin: 0 auto; padding: 0 28px 48px; }
+  header { display: flex; align-items: center; gap: 10px; height: 56px; border-bottom: 1px solid var(--seam); margin: 0 -28px 24px; padding: 0 28px; }
+  .mark { width: 22px; height: 18px; border-radius: 5px; background: var(--chassis-raised); border: 1px solid var(--seam-strong); box-shadow: var(--shadow-key); display: grid; place-items: center; }
+  .mark i { width: 14px; height: 9px; border-radius: 2px; background: var(--glass); display: grid; place-items: center; }
+  .mark i::after { content: ""; width: 6px; height: 2px; border-radius: 9px; background: var(--phosphor); }
+  .serif { font-family: var(--font-family-display); line-height: 1; letter-spacing: -0.01em; }
+  .mono { font-family: var(--font-family-mono); font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: 264px minmax(0, 1fr) 368px; gap: 20px; align-items: start; }
+  h2 { font: 500 10px/1 var(--font-family-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); margin: 28px 0 10px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lesson { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--ink-2); border: 1px solid transparent; }
+  .lesson.cur { background: var(--signal-wash); border-color: var(--seam-strong); box-shadow: var(--shadow-key); color: var(--ink); font-weight: 500; }
+  .box { width: 14px; height: 12px; border-radius: 3px; border: 1px solid var(--ink-3); flex: none; }
+  .box.lit { border: 0; background: var(--glass); display: grid; place-items: center; }
+  .box.lit::after { content: ""; width: 6px; height: 2px; border-radius: 9px; background: var(--phosphor); box-shadow: var(--glow-tight); }
+  .stage { position: relative; height: 500px; }
+  .pic { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; padding: 22px 30px 16px; font-family: var(--font-family-mono); }
+  .head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .lane { position: relative; height: 32px; margin-left: 40px; }
+  .chip { position: absolute; left: 24%; padding: 1px 8px; border-radius: 3px; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--compare); background: var(--compare-low); border: 1px solid var(--compare); text-shadow: var(--glow-tight); }
+  .plot { position: relative; flex: 1; margin-left: 40px; display: flex; align-items: flex-end; gap: 1.5%; border-bottom: 1px solid var(--phosphor-line); }
+  .col { position: relative; flex: 1; height: 100%; }
+  .bar { position: absolute; bottom: 0; left: 16%; right: 16%; border-radius: 3px 3px 0 0;
+         background: linear-gradient(to top, var(--low), var(--dim));
+         box-shadow: inset 1px 0 0 color-mix(in srgb, var(--c) 50%, transparent), inset -1px 0 0 color-mix(in srgb, var(--c) 50%, transparent); }
+  .bar::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; border-radius: 9px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .bar .halo { box-shadow: 0 0 26px -6px var(--c), 0 -6px 30px -10px var(--c); }
+  .val { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 500; color: var(--c); text-shadow: var(--glow-tight); }
+  .idle { --c: var(--idle); --dim: var(--idle-dim); --low: var(--idle-low); }
+  .live { --c: var(--compare); --dim: var(--compare-dim); --low: var(--compare-low); }
+  .chg  { --c: var(--swap); --dim: var(--swap-dim); --low: var(--swap-low); }
+  .done { --c: var(--sorted); --dim: var(--sorted-dim); --low: var(--sorted-low); }
+  .ruler { display: flex; gap: 1.5%; margin: 8px 0 0 40px; font-size: 11px; color: var(--phosphor-dim); }
+  .ruler span { flex: 1; text-align: center; }
+  .strip { display: flex; gap: 8px; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--phosphor-grid); font-size: 11px; color: var(--phosphor-dim); letter-spacing: 0.12em; text-transform: uppercase; }
+  .node { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font: 600 13px var(--font-family-mono); }
+  .groove { position: relative; flex: 1; height: 6px; border-radius: 9px; background: var(--chassis-sunk); box-shadow: var(--shadow-tray); }
+  .groove b { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 9px; background: var(--signal); }
+  .knob { position: absolute; left: calc(38% - 9px); top: -9px; width: 18px; height: 24px; border-radius: 5px; border: 1px solid var(--seam-strong); background: var(--chassis-raised); box-shadow: var(--shadow-key); display: grid; place-items: center; }
+  .knob .grip { width: 9px; height: 11px; }
+  .sec { padding: 12px 16px; border-bottom: 1px solid var(--seam); }
+  .spec { display: flex; align-items: baseline; gap: 8px; font-size: 12px; padding: 3px 0; }
+  .spec i { flex: 1; border-bottom: 1px dotted var(--seam-strong); transform: translateY(-3px); }
+  .ledger div { position: relative; display: flex; gap: 10px; padding: 7px 16px; font: 11px var(--font-family-mono); border-bottom: 1px solid var(--seam); color: var(--ink-3); }
+  .ledger .cur { background: var(--signal-wash); color: var(--ink-2); }
+  .ledger .cur::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 0 3px 3px 0; background: var(--signal); }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  .sw div { height: 54px; border-radius: 8px; padding: 6px 8px; font: 500 9px/1.3 var(--font-family-mono); letter-spacing: 0.04em; display: flex; align-items: flex-end; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shade) 12%, transparent); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="mark"><i></i></span>
+    <span class="serif" style="font-size:24px">Instrument Name</span>
+    <span class="label" style="font-size:9px;padding:1px 6px;border:1px solid var(--seam-strong);border-radius:4px">MODEL-1</span>
+    <span style="flex:1"></span>
+    <span class="vents"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+    <span class="label row" style="gap:8px"><span class="led led-on" style="background:var(--sorted);color:var(--sorted)"></span>ready</span>
+  </header>
+
+  <div class="grid">
+    <!-- BAY: a panel cut into the chassis; the current row is a raised key carrying the signal wash -->
+    <nav class="bay" style="padding:14px 10px 0">
+      <div class="row" style="justify-content:space-between;padding:0 6px 10px"><span class="serif" style="font-size:22px">Bay</span><span class="label">7 items</span></div>
+      <div class="lesson"><span class="box"></span>A resting row</div>
+      <div class="lesson cur"><span class="box lit"></span>The current row</div>
+      <div class="lesson"><span class="box"></span>Another row</div>
+      <div class="lesson"><span class="box"></span>And another</div>
+      <div style="border-top:1px solid var(--seam-strong);margin:14px -10px 0;padding:12px 16px 14px">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="label">progress</span><span class="mono" style="font-size:12px">3 / 7</span></div>
+        <div class="meter"><span data-on="true"></span><span data-on="true"></span><span data-on="true"></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </nav>
+
+    <!-- STAGE: bezel > glass > picture -->
+    <main>
+      <p class="mono" style="font-size:12px;color:var(--ink-3);margin:0 0 8px">01. Chapter <span style="color:var(--seam-strong);margin:0 6px">/</span> Item 2 of 7</p>
+      <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:16px">
+        <div><h1 class="serif" style="font-size:38px;margin:0 0 6px;font-weight:400">Screen Title</h1>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);max-width:56ch">One line of plain description in the interface sans, in warm charcoal on cream.</p></div>
+        <div class="row"><span class="plate"><span class="label" style="font-size:9px">time</span>O(n log n)</span><span class="plate">28 steps</span></div>
+      </div>
+
+      <div class="bezel"><div class="glass glass-grid stage">
+        <div class="pic">
+          <div class="head"><span class="row phosphor-text" style="gap:8px;color:var(--phosphor)"><span class="led led-pulse" style="background:var(--phosphor)"></span>signal[7] · trace</span><span style="color:var(--phosphor-dim)">max 8 · idx 0–6</span></div>
+          <!-- big numerals and coloured status text belong on the glass: they are the product's live data -->
+          <div style="display:flex;align-items:flex-end;gap:34px;margin:14px 0 14px">
+            <div><div style="font-size:10px;letter-spacing:.12em;color:var(--phosphor-dim);margin-bottom:6px">REQUESTS / MIN</div><div class="readout" style="font-size:58px">12,480</div></div>
+            <div style="font-size:12px;line-height:1.9;letter-spacing:.04em">
+              <div class="phosphor" style="color:var(--sorted)">● web-01 &nbsp; healthy</div>
+              <div class="phosphor" style="color:var(--compare)">● api-01 &nbsp; degraded</div>
+              <div class="phosphor" style="color:var(--swap)">● worker-03 &nbsp; down</div>
+            </div>
+          </div>
+          <div class="lane"><span class="chip">CMP 6 ◇ 3</span></div>
+          <div class="plot">
+            <div class="col idle"><span class="val" style="bottom:calc(56% + 6px)">5</span><div class="bar" style="height:56%"></div></div>
+            <div class="col live"><span class="val" style="bottom:calc(68% + 6px)">6</span><div class="bar" style="height:68%"><div class="halo" data-lit="true"></div></div></div>
+            <div class="col live"><span class="val" style="bottom:calc(34% + 6px)">3</span><div class="bar" style="height:34%"><div class="halo" data-lit="true"></div></div></div>
+            <div class="col chg"><span class="val" style="bottom:calc(90% + 6px)">8</span><div class="bar" style="height:90%"><div class="halo" data-lit="true"></div></div></div>
+            <div class="col idle"><span class="val" style="bottom:calc(45% + 6px)">4</span><div class="bar" style="height:45%"></div></div>
+            <div class="col done"><span class="val" style="bottom:calc(79% + 6px)">7</span><div class="bar" style="height:79%"></div></div>
+            <div class="col idle" style="opacity:.28"><span class="val" style="bottom:calc(22% + 6px)">2</span><div class="bar" style="height:22%"></div></div>
+          </div>
+          <div class="ruler"><span>resting</span><span style="color:var(--compare)">live</span><span style="color:var(--compare)">live</span><span style="color:var(--swap)">changing</span><span>resting</span><span style="color:var(--sorted)">done</span><span>out</span></div>
+          <div class="strip">nodes ▸
+            <span class="node" style="box-shadow:inset 0 0 0 1.5px var(--phosphor-dim);color:var(--phosphor-dim)">A</span>
+            <span class="node" style="background:var(--compare-dim);box-shadow:inset 0 0 0 1.5px var(--compare);color:var(--glass-deep)"><span class="halo" data-lit="true" style="box-shadow:0 0 16px -3px var(--compare)"></span>B</span>
+            <span class="node" style="background:var(--swap-dim);box-shadow:inset 0 0 0 1.5px var(--swap);color:var(--swap-hot)"><span class="halo" data-lit="true" style="box-shadow:0 0 16px -3px var(--swap)"></span>C</span>
+            <span class="node" style="background:var(--sorted-dim);box-shadow:inset 0 0 0 1.5px var(--sorted);color:var(--sorted-hot)">D</span>
+            <svg width="150" height="30" style="margin-left:8px;overflow:visible"><line x1="0" y1="6" x2="150" y2="6" stroke="var(--phosphor-wire)" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="0" y1="16" x2="150" y2="16" stroke="var(--compare)" stroke-width="2.5" style="filter:drop-shadow(0 0 4px var(--compare))"/><line x1="0" y1="26" x2="150" y2="26" stroke="var(--sorted)" stroke-width="2"/></svg>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- TRANSPORT: sunk groove, raised knob, glass counter, one tray, ONE signal key -->
+      <div class="row" style="gap:16px;margin:18px 8px"><span class="label">0</span><div class="groove"><b></b><span class="knob"><span class="grip"></span></span></div>
+        <span class="glass glass-sm mono" style="border-radius:7px;border-width:1px;padding:4px 10px;font-size:13px"><span class="phosphor-text" style="color:var(--phosphor)">11</span><span style="color:var(--phosphor-dim)"> /28</span></span></div>
+      <div class="row" style="justify-content:center">
+        <div class="tray row" style="gap:8px;padding:6px"><button class="key">Back</button><button class="key key-signal" style="min-width:104px">▶&nbsp; Play</button><button class="key">Next</button></div>
+        <div class="tray row" style="gap:4px;padding:4px"><button class="key key-sm mono">6</button><button class="key key-sm mono" aria-pressed="true">8</button><button class="key key-sm mono">10</button></div>
+        <button class="key" disabled>Disabled</button>
+      </div>
+    </main>
+
+    <!-- MODULE: a moulded lip round a faceplate; counters are windows; small glass for a listing -->
+    <aside class="module"><div class="faceplate" style="overflow:hidden">
+      <div class="sec row" style="justify-content:space-between;padding-top:10px;padding-bottom:10px"><span class="serif" style="font-size:20px">Module</span><span class="plate" style="height:22px;padding:0 8px"><span class="label">pass 1</span></span></div>
+      <div class="sec" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px">
+        <div class="counter" style="padding:8px 10px 6px"><div class="label row" style="gap:6px;margin-bottom:4px"><span class="led" style="background:var(--signal)"></span>step</div><div class="serif" style="font-size:32px">11</div></div>
+        <div class="counter" style="padding:8px 10px 6px"><div class="label row" style="gap:6px;margin-bottom:4px"><span class="led" style="background:var(--compare-ink)"></span>cmp</div><div class="serif" style="font-size:32px">7</div></div>
+        <div class="counter" style="padding:8px 10px 6px"><div class="label row" style="gap:6px;margin-bottom:4px"><span class="led" style="background:var(--swap-ink)"></span>swap</div><div class="serif" style="font-size:32px">3</div></div>
+        <div class="counter" style="padding:8px 10px 6px"><div class="label row" style="gap:6px;margin-bottom:4px"><span class="led" style="background:var(--sorted-ink)"></span>done</div><div class="serif" style="font-size:32px">1</div></div>
+      </div>
+      <div class="sec"><div class="spec"><span class="label">time</span><i></i><span class="mono" style="font-weight:500">O(n log n)</span></div><div class="spec"><span class="label">space</span><i></i><span class="mono" style="font-weight:500">O(log n)</span></div></div>
+      <div class="sec"><div class="label" style="margin-bottom:8px">listing</div>
+        <div class="glass glass-sm mono" style="border-radius:12px;padding:10px 0;font-size:12px;line-height:1.75">
+          <div style="position:relative;z-index:10;padding:0 12px;color:var(--phosphor-dim)">&nbsp;&nbsp;1&nbsp; for j in lo … hi-1:</div>
+          <div style="position:relative;z-index:10;padding:0 12px;color:var(--phosphor-hot);background:var(--phosphor-faint);text-shadow:var(--glow-tight)">▸ 2&nbsp; &nbsp; if a[j] &lt; pivot: swap</div>
+          <div style="position:relative;z-index:10;padding:0 12px;color:var(--phosphor-dim)">&nbsp;&nbsp;3&nbsp; place pivot</div>
+        </div></div>
+      <div class="ledger">
+        <div><span>10</span><b style="color:var(--compare-ink)">CMP</b><span>[2,6]</span><span style="font-family:var(--font-family-body)">8 ◇ 1</span></div>
+        <div class="cur"><span>11</span><b style="color:var(--swap-ink)">SWAP</b><span>[0,2]</span><span style="font-family:var(--font-family-body);color:var(--ink)">3 ⇄ 8</span></div>
+        <div style="border-bottom:0"><span>12</span><b style="color:var(--sorted-ink)">LOCK</b><span>—</span><span style="font-family:var(--font-family-body)">a[6] is in its final place</span></div>
+      </div>
+    </div></aside>
+  </div>
+
+  <h2>Unit — when the product is one device on a desk (page background: var(--desk))</h2>
+  <div style="background:var(--desk);border-radius:18px;padding:44px 0 56px;display:grid;place-items:center">
+    <div class="unit" style="width:560px;padding:22px 24px 26px">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px"><span class="row" style="gap:10px"><span class="serif" style="font-size:24px">Interval</span><span class="label" style="font-size:9px;padding:1px 6px;border:1px solid var(--seam-strong);border-radius:4px">IT-25</span></span>
+        <span class="label row" style="gap:8px"><span class="led led-on" style="background:var(--sorted);color:var(--sorted)"></span>running</span></div>
+      <div class="bezel"><div class="glass glass-grid" style="height:190px"><div class="pic" style="align-items:center;justify-content:center;gap:10px">
+        <div style="font-size:10px;letter-spacing:.12em;color:var(--phosphor-dim)">FOCUS · REMAINING</div><div class="readout" style="font-size:92px">17:42</div>
+        <div class="phosphor" style="font-size:12px;letter-spacing:.06em;color:var(--sorted)">● session 3 of 8</div></div></div></div>
+      <div class="row" style="justify-content:center;margin-top:20px"><div class="tray row" style="gap:8px;padding:6px 6px 2px"><button class="key">Reset</button><button class="key key-signal" style="min-width:120px">❚❚&nbsp; Pause</button><button class="key">Skip</button></div></div>
+    </div>
+  </div>
+
+  <h2>Cream — chassis, seams, ink, signal</h2>
+  <div class="sw">
+    <div style="background:var(--chassis)">--chassis</div><div style="background:var(--chassis-raised)">--chassis-raised</div><div style="background:var(--chassis-sunk)">--chassis-sunk</div>
+    <div style="background:var(--seam)">--seam</div><div style="background:var(--seam-strong)">--seam-strong</div>
+    <div style="background:var(--ink);color:var(--chassis)">--ink</div><div style="background:var(--ink-2);color:var(--chassis)">--ink-2</div><div style="background:var(--ink-3);color:var(--chassis)">--ink-3</div>
+    <div style="background:var(--signal)">--signal</div><div style="background:var(--signal-wash)">--signal-wash</div>
+    <div style="background:var(--compare-ink);color:var(--chassis)">--compare-ink</div><div style="background:var(--swap-ink);color:var(--chassis)">--swap-ink</div><div style="background:var(--sorted-ink);color:var(--chassis)">--sorted-ink</div>
+  </div>
+  <h2>Glass — each state: colour, fill top (-dim), fill bottom (-low)</h2>
+  <div class="sw" style="color:var(--glass-deep)">
+    <div style="background:var(--glass);color:var(--phosphor-dim)">--glass</div>
+    <div style="background:var(--idle)">--idle</div><div style="background:var(--idle-dim);color:var(--phosphor)">--idle-dim</div><div style="background:var(--idle-low);color:var(--phosphor)">--idle-low</div>
+    <div style="background:var(--compare)">--compare</div><div style="background:var(--compare-dim)">--compare-dim</div><div style="background:var(--compare-low);color:var(--compare)">--compare-low</div>
+    <div style="background:var(--swap)">--swap</div><div style="background:var(--swap-dim);color:var(--swap-hot)">--swap-dim</div><div style="background:var(--swap-low);color:var(--swap)">--swap-low</div>
+    <div style="background:var(--sorted)">--sorted</div><div style="background:var(--sorted-dim);color:var(--sorted-hot)">--sorted-dim</div><div style="background:var(--sorted-low);color:var(--sorted)">--sorted-low</div>
+  </div>
+</div>
+</body>
+</html>

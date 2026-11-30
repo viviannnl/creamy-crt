@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Server status</title>
+<style>
+ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:24px;color:#222}
+ h1{font-size:22px} .row{display:flex;gap:16px;flex-wrap:wrap}
+ .card{background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:16px;flex:1;min-width:160px}
+ .card b{display:block;font-size:28px} .ok{color:#2e9e44}.warn{color:#d98a00}.bad{color:#d0342c}
+ table{width:100%;border-collapse:collapse;background:#fff;margin-top:16px} td,th{padding:8px 12px;border-bottom:1px solid #e3e6ea;text-align:left;font-size:14px}
+ button{background:#3b82f6;color:#fff;border:0;border-radius:6px;padding:8px 14px;margin-right:8px;cursor:pointer}
+ .bars{display:flex;align-items:flex-end;gap:6px;height:160px;background:#fff;border-radius:8px;padding:16px;margin-top:16px}
+ .bars div{flex:1;background:#3b82f6}
+</style></head><body>
+<h1>Server status &mdash; eu-west cluster</h1>
+<div><button>Refresh</button><button>Restart service</button><button>Download logs</button></div>
+<div class="row" style="margin-top:16px">
+ <div class="card">Uptime<b>99.94%</b></div><div class="card">Requests / min<b>12,480</b></div>
+ <div class="card">p95 latency<b class="warn">412 ms</b></div><div class="card">Errors (1h)<b class="bad">37</b></div>
+</div>
+<div class="bars" title="CPU load, last 12 intervals">
+ <div style="height:35%"></div><div style="height:42%"></div><div style="height:38%"></div><div style="height:55%"></div><div style="height:61%"></div><div style="height:58%"></div>
+ <div style="height:72%"></div><div style="height:90%"></div><div style="height:84%"></div><div style="height:66%"></div><div style="height:49%"></div><div style="height:44%"></div>
+</div>
+<table><tr><th>Node</th><th>Role</th><th>CPU</th><th>Memory</th><th>Status</th></tr>
+<tr><td>web-01</td><td>frontend</td><td>44%</td><td>61%</td><td class="ok">healthy</td></tr>
+<tr><td>web-02</td><td>frontend</td><td>47%</td><td>58%</td><td class="ok">healthy</td></tr>
+<tr><td>api-01</td><td>api</td><td>88%</td><td>79%</td><td class="warn">degraded</td></tr>
+<tr><td>db-01</td><td>primary</td><td>52%</td><td>83%</td><td class="ok">healthy</td></tr>
+<tr><td>worker-03</td><td>queue</td><td>12%</td><td>20%</td><td class="bad">down</td></tr></table>
+</body></html>
